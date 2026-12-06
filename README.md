@@ -1,37 +1,51 @@
-# English Club • Vietnamese Women's Day (October 20)
+# English Club — Vietnamese Women's Day (October 20) Quiz
 
-This game uses **only the 12 questions from the Word document supplied by the English teacher**. All prior generated question banks (54, 200, and proposed 300 questions) have been replaced; none are imported into the active game.
+Interactive solo and live multiplayer quiz game built with **Next.js** and **Neon PostgreSQL** for the **Vo Van Kiet High School English Club** celebration of Vietnamese Women's Day (October 20).
 
-## Content and credits
+- **Repository:** https://github.com/remyvnkhiemtruong/english-club-oct20-quiz
+- **Live Site:** https://2010-beta-two.vercel.app
+- **Tech Stack:** Next.js, TypeScript, Tailwind CSS, PostgreSQL (Neon), Vercel
+- **Author:** Truong Minh Khiem (`RemyVN`) · Question Bank by Mrs. Phan Thanh Thuy (Vo Van Kiet High School)
 
-**Question content:** Mrs. Phan Thanh Thuy — English Teacher, Vo Van Kiet High School.
+---
 
-**System development:** Truong Minh Khiem — Student in Informatics Teacher Education and Information Technology, Faculty of Information Technology, Ho Chi Minh City University of Education.
+## Features & Game Rules
 
-The source document contains 12 items across 3 pages: Vietnamese Women's Day date, ten women at Đồng Lộc Junction, Lý Chiêu Hoàng, Trưng Trắc, Công–Dung–Ngôn–Hạnh, two illustrated questions (domestic violence and housework), a light-hearted October 20 riddle, the 'eight golden words', Nguyễn Thị Định, Đặng Thùy Trâm, and the purpose of October 20.
+- **Teacher-Curated Question Bank:** Uses exclusively the **12 questions** supplied by Mrs. Phan Thanh Thuy (Vietnamese Women's Day history, ten women at Đồng Lộc Junction, Lý Chiêu Hoàng, Trưng Trắc, Công–Dung–Ngôn–Hạnh, two original illustrated questions cropped directly from the teacher's document, riddle, 'eight golden words', Nguyễn Thị Định, Đặng Thùy Trâm, and October 20 significance).
+- **Solo & Live Quiz Modes:**
+  - **12 unique questions** per session with **30 seconds per question** (client solo timer & synchronized server clock in Live rooms).
+  - **Live Host (`/live/host`):** Auto-generates room code and QR for up to 50 students; MC controls Start, Reveal, and Next.
+  - **Projector View (`/live/screen/CODE`):** Displays current question, response count (`X/Y`), and live leaderboard.
+- **Scoring:** 100 base points per correct answer, up to 50 speed points, and a 20-point streak bonus for 3+ consecutive correct answers (server-validated, counted once per answer).
+- **Synthesized Background Music:** Built-in Web Audio picker featuring 3 original royalty-free tracks (*Gentle Bloom*, *Heartfelt Thanks*, *Joyful October*) with independent volume control and zero external audio dependencies.
 
-The two photo questions use photos cropped **directly from the teacher's original embedded Word images**. Their original answer choices and correct letters are maintained. Two open-ended source questions (four virtues and the riddle) received *three new incorrect answer options* each solely so they work in the game's A/B/C/D format. The question calling Lý Chiêu Hoàng the “first emperor (king)” was clarified as **first female ruler** to avoid a factually misleading question while preserving the supplied correct answer. All other question content and intended answers follow the teacher's document.
+---
 
-## Rules
+## Getting Started
 
-- **Exactly 12 questions** per solo game and per live room, with no repetitions inside the session.
-- **30 seconds per question**, on the solo timer and in the shared server clock for the Live Quiz.
-- **Live Quiz:** host opens `/live/host` to create a room and QR automatically, up to 50 students join, MC presses Start and controls Reveal and Next, while the projector at `/live/screen/CODE` shows current question, responses received (X/Y), and the live ranking.
-- Everyone in one Live room receives the same randomly shuffled question order and shuffled A/B/C/D choice positions.
-- Existing rooms keep their stored questions and their original timer until the host creates a new room; the update applies to newly created rooms.
-- Score: 100 base points for a correct answer, up to 50 speed points, and a 20-point streak bonus for 3+ correct consecutive answers. The server counts each answer at most once.
-- Browser solo high scores and seen-question history use separate keys so old results from prior question banks do not carry forward.
+```bash
+git clone https://github.com/remyvnkhiemtruong/english-club-oct20-quiz.git
+cd english-club-oct20-quiz
+npm install
+cp .env.example .env
+npm run dev
+```
 
-## Verification
+Apply database schema from `db/live-quiz.sql` to your Neon PostgreSQL instance before hosting Live Quiz rooms.
 
-`npm run build` runs `scripts/check-quiz-bank.mjs` to verify the exact 12 teacher answers, photo presence, and 100 complete, non-repeating random rounds, then runs the server scoring tests before compiling Next.js. Database SQL schema in `db/live-quiz.sql` uses 30 seconds as the default on newly created rooms. Check Vercel Preview before publishing to production.
+---
 
-### Original image assets
+## Verification & Build
 
-The two visual questions show photographs cropped from the image screenshots embedded in the teacher's source Word file. The original option graphics were intentionally excluded because the website already renders A/B/C/D choices. Both local WebP images are integrity-checked in the build (size, RIFF header and SHA-256), and served directly to browsers to avoid the previously broken JPEG/optimizer path.
+```bash
+npm run build
+```
 
-## Background music
+`npm run build` automatically runs `scripts/check-quiz-bank.mjs` (verifying all 12 teacher answers, WebP image integrity via RIFF/SHA-256, and 100 non-repeating random rounds) and server scoring tests before compiling Next.js.
 
-An optional music picker (top right) provides three **original synthesized instrumental tracks**: Gentle Bloom, Heartfelt Thanks, and Joyful October. Click **Play** to start audio; modern browsers require a user action for sound. Select the track and adjust volume from 0 to 100%. Music and the existing answer-feedback sound effects are controlled independently. No copyrighted recording, remote audio provider, subscription or additional backend service is used. The chosen track and volume persist in browser storage, while playback starts paused after a fresh page load. The same picker is available on the solo welcome/quiz and on all Live screens.
+---
 
-The shared developer credit remains evenly split between both contributors in a slim footer, and the question author is styled **Mrs. Phan Thanh Thuy** throughout.
+## Credits & License
+
+- **Question Content:** Mrs. Phan Thanh Thuy — English Teacher, Vo Van Kiet High School.
+- **System Development:** Truong Minh Khiem (`RemyVN`), Faculty of Information Technology, HCMUE.
