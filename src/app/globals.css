@@ -1,31 +1,59 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fff5f7;
-  --foreground: #1e1b1d;
-  --primary: #e11d48;
-  --primary-dark: #9f1239;
+  --hcmue-primary: #1e3a5f;
+  --hcmue-primary-hover: #162d4a;
+  --hcmue-surface: #ffffff;
+  --hcmue-canvas: #f8fafc;
+  --hcmue-border: #e2e8f0;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --primary: #1e3a5f;
+  --primary-dark: #162d4a;
   --gold: #f59e0b;
 }
 
 body {
-  background: radial-gradient(circle at 50% 20%, #ffe4e6 0%, #fff1f2 40%, #fdf2f8 100%);
+  background-color: var(--hcmue-canvas);
   color: var(--foreground);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-be-vietnam-pro), 'Be Vietnam Pro', Inter, system-ui, -apple-system, sans-serif;
   min-height: 100vh;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Subtle Stage Glow & Glass Effect */
+/* Clean HCMUE Surface Card */
 .stage-card {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(244, 63, 94, 0.15);
-  box-shadow: 0 20px 40px -15px rgba(225, 29, 72, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.8);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(30, 58, 95, 0.06);
 }
 
 .stage-glow {
-  box-shadow: 0 0 35px -5px rgba(225, 29, 72, 0.25);
+  box-shadow: 0 0 28px -5px rgba(30, 58, 95, 0.22);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--hcmue-primary);
+  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
 }
 
 /* Option button styling for projection screens */

@@ -1,5 +1,13 @@
 import type { Metadata, Viewport } from "next";
+import { Be_Vietnam_Pro } from "next/font/google";
 import "./globals.css";
+
+const beVietnamPro = Be_Vietnam_Pro({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-be-vietnam-pro",
+});
 
 const title = "English Club Mini Game | Vietnamese Women's Day";
 const description = "12 English-language questions from Mrs. Phan Thanh Thuy's Vietnamese Women's Day quiz, with a live game system developed by Truong Minh Khiem.";
@@ -39,8 +47,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="h-full">
-      <body className="h-full min-h-0 antialiased selection:bg-rose-500 selection:text-white">
+    <html lang="en" className={`h-full ${beVietnamPro.variable}`}>
+      <body className="h-full min-h-0 bg-slate-50 text-slate-900 antialiased selection:bg-[#1e3a5f] selection:text-white">
         {children}
       </body>
     </html>
